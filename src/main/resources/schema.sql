@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS perfumeria CHARACTER SET utf8mb4;
+
+USE perfumeria;
+
+CREATE TABLE IF NOT EXISTS marca (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(60) NOT NULL UNIQUE
+);
+
+CREATE TABLE IF NOT EXISTS perfume (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(80) NOT NULL,
+    id_marca INT NOT NULL,
+    gama ENUM('ALTA', 'MEDIA', 'BAJA') NOT NULL,
+    mililitros INT NOT NULL,
+    precio_base DECIMAL(10,2) NOT NULL,
+    stock INT NOT NULL DEFAULT 0,
+    CONSTRAINT fk_perfume_marca FOREIGN KEY (id_marca) REFERENCES marca (id)
+);
